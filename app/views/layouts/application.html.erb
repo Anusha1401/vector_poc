@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector DB POC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .bar-cell { display: flex; align-items: flex-end; gap: 1px; height: 28px; }
+    .dim-bar  { width: 3px; border-radius: 1px 1px 0 0; transition: opacity .15s; }
+    .dim-bar:hover { opacity: .7; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+  <header class="bg-indigo-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div>
+        <span class="text-xl font-bold tracking-tight">Vector DB POC</span>
+        <span class="ml-3 text-indigo-300 text-sm"><%= EmbeddingService::DIMENSIONS %>-dim · SQLite</span>
+      </div>
+      <nav class="flex gap-4 text-sm font-medium">
+        <%= link_to "Browse",      documents_path,     class: "hover:text-indigo-200 transition" %>
+        <%= link_to "+ Add",       new_document_path,  class: "bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-md transition" %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+    <% if notice %>
+      <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg text-sm">
+        <%= notice %>
+      </div>
+    <% end %>
+    <%= yield %>
+  </main>
+
+</body>
+</html>
