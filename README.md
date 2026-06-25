@@ -19,13 +19,13 @@ A minimal Ruby on Rails proof-of-concept that demonstrates how vector embeddings
 ## Screenshots
 
 ### Search
-![Search](screenshots/search.png)
+<img src="screenshots/search.png" width="480" alt="Search" />
 
 ### Results ranked by cosine similarity
-![Results](screenshots/results.png)
+<img src="screenshots/results.png" width="480" alt="Results" />
 
 ### 2D Vector space graph
-![Graph](screenshots/graph.png)
+<img src="screenshots/graph.png" width="480" alt="Graph" />
 
 ---
 
